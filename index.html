@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trede | Financial Intelligence</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --card: #161b22;
+  --green: #36d9a1;
+  --muted: #8b949e;
+  --border: #30363d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #e6edf3;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+header, main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 18px;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  color: var(--green);
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  background: var(--bg);
+  color: #e6edf3;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button { cursor: pointer; }
+
+nav button { flex: 1; }
+
+button.active, button.primary {
+  background: var(--green);
+  color: #06251b;
+  font-weight: bold;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+h1 { font-size: 26px; }
+h2 { font-size: 18px; margin-top: 0; }
+
+p, small { color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.metric {
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 24px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+}
+
+textarea {
+  width: 100%;
+  min-height: 140px;
+  margin-top: 10px;
+}
+
+select { width: 100%; }
+
+.tag {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+[hidden] { display: none !important; }
+
+footer {
+  color: var(--muted);
+  font-size: 11px;
+  padding: 15px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">trede.</div>
+  <div class="subtitle">
+    PERSONAL FINANCIAL INTELLIGENCE
+  </div>
+</header>
+
+<main>
+
+<nav>
+  <button class="active" data-page="dashboard">
+    Dashboard
+  </button>
+  <button data-page="watchlist">
+    Watchlist
+  </button>
+  <button data-page="research">
+    Research
+  </button>
+</nav>
+
+<div id="notice"></div>
+
+<section id="dashboard">
+
+  <div class="tag">YOUR DAILY BRIEFING</div>
+  <h1>Intelligence Dashboard</h1>
+  <p>Your personal financial research environment.</p>
+
+  <div class="card">
+    <h2>Market Overview</h2>
+
+    <div class="grid">
+      <div class="metric">
+        <small>S&P 500</small>
+        <strong>—</strong>
+        <small>Offline</small>
+      </div>
+
+      <div class="metric">
+        <small>Nasdaq</small>
+        <strong>—</strong>
+        <small>Offline</small>
+      </div>
+
+      <div class="metric">
+        <small>Bitcoin</small>
+        <strong>—</strong>
+        <small>Offline</small>
+      </div>
+
+      <div class="metric">
+        <small>Dow Jones</small>
+        <strong>—</strong>
+        <small>Offline</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Important News</h2>
+    <p>Awaiting connection to financial news sources.</p>
+  </div>
+
+  <div class="card">
+    <h2>Economic Indicators</h2>
+    <div class="row"><span>Inflation (CPI)</span>—</div>
+    <div class="row"><span>Federal Funds Rate</span>—</div>
+    <div class="row"><span>Unemployment</span>—</div>
+    <div class="row"><span>10-Year Treasury</span>—</div>
+    <div class="row"><span>GDP Growth</span>—</div>
+  </div>
+
+  <div class="card">
+    <div class="tag">TREDE INTELLIGENCE</div>
+    <h2>AI Research Discoveries</h2>
+    <p>The AI research engine is not connected yet.</p>
+    <button onclick="openPage('watchlist')">
+      Explore Watchlist
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="tag" id="lessonNumber"></div>
+    <h2>Investor Concept of the Day</h2>
+    <h3 id="lessonTitle"></h3>
+    <p id="lessonBody"></p>
+    <button onclick="nextLesson()">Next Lesson</button>
+    <p><small>Built-in educational content.</small></p>
+  </div>
+
+</section>
+
+<section id="watchlist" hidden>
+
+  <div class="tag">RESEARCH UNIVERSE</div>
+  <h1>My Watchlist</h1>
+
+  <div class="card">
+    <form id="stockForm">
+      <input id="ticker"
+        placeholder="Enter ticker"
+        maxlength="12"
+        required>
+      <button class="primary">Add</button>
+    </form>
+
+    <small id="message"></small>
+    <div id="stockList"></div>
+  </div>
+
+  <p>Ticker format is checked. Exchange validation will be added later.</p>
+
+</section>
+
+<section id="research" hidden>
+
+  <div class="tag">COMPANY INTELLIGENCE</div>
+  <h1>Research Profile</h1>
+
+  <div class="card">
+    <select id="stockSelect"></select>
+    <h2 id="companyTitle"></h2>
+    <div id="researchSections"></div>
+    <label for="notes">Personal Research Notes</label>
+    <textarea id="notes"
+      placeholder="What would you like to investigate?">
+    </textarea>
+    <small>Notes save automatically on this browser.</small>
+  </div>
+
+</section>
+
+<footer>
+  TREDE V0.3 · DEVELOPMENT BUILD<br>
+  Financial data offline · AI engine offline
+</footer>
+
+</main>
+
+<script>
+
+const $ = id => document.getElementById(id);
+const storageKey = "trede-v03";
+
+let data = {
+  stocks: ["MSTR"],
+  notes: {},
+  lesson: 0
+};
+
+try {
+  const stored = localStorage.getItem(storageKey);
+  if (stored) {
+    const parsed = JSON.parse(stored);
+    if (Array.isArray(parsed.stocks)) {
+      data = { ...data, ...parsed };
+    }
+  }
+} catch (error) {
+  $("notice").textContent = "Local storage unavailable.";
+}
+
+let selected = data.stocks[0] || "";
+
+function save() {
+  try {
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify(data)
+    );
+  } catch (error) {
+    $("notice").textContent =
+      "Changes could not be saved permanently.";
+  }
+}
+
+function openPage(name) {
+  ["dashboard", "watchlist", "research"]
+    .forEach(page => {
+      $(page).hidden = page !== name;
+    });
+
+  document.querySelectorAll("nav button")
+    .forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.page === name
+      );
+    });
+
+  if (name === "research") renderResearch();
+}
+
+document.querySelectorAll("nav button")
+  .forEach(button => {
+    button.onclick = () => {
+      openPage(button.dataset.page);
+    };
+  });
+
+function renderStocks() {
+  $("stockList").replaceChildren();
+
+  data.stocks.forEach(symbol => {
+    const row = document.createElement("div");
+    row.className = "row";
+
+    const label = document.createElement("strong");
+    label.textContent = symbol;
+
+    const research = document.createElement("button");
+    research.textContent = "Research";
+    research.onclick = () => {
+      selected = symbol;
+      openPage("research");
+    };
+
+    const remove = document.createElement("button");
+    remove.textContent = "Remove";
+    remove.onclick = () => {
+      data.stocks = data.stocks.filter(
+        stock => stock !== symbol
+      );
+
+      if (selected === symbol) {
+        selected = data.stocks[0] || "";
+      }
+
+      save();
+      renderStocks();
+      renderResearch();
+    };
+
+    row.append(label, research, remove);
+    $("stockList").append(row);
+  });
+}
+
+$("stockForm").onsubmit = event => {
+  event.preventDefault();
+
+  const symbol = $("ticker").value
+    .trim().toUpperCase();
+
+  if (!/^[A-Z][A-Z0-9.-]{0,11}$/.test(symbol)) {
+    $("message").textContent = "Invalid ticker format.";
+    return;
+  }
+
+  if (data.stocks.includes(symbol)) {
+    $("message").textContent = "Already on watchlist.";
+    return;
+  }
+
+  data.stocks.push(symbol);
+  selected = symbol;
+
+  $("ticker").value = "";
+  $("message").textContent = symbol + " added.";
+
+  save();
+  renderStocks();
+  renderResearch();
+};
+
+const sections = [
+  "Business Fundamentals",
+  "Financial Performance",
+  "Capital Structure",
+  "Valuation",
+  "Recent Developments",
+  "Bull and Bear Thesis",
+  "Risk Assessment"
+];
+
+function renderResearch() {
+  const select = $("stockSelect");
+  select.replaceChildren();
+
+  data.stocks.forEach(symbol => {
+    const option = document.createElement("option");
+    option.value = symbol;
+    option.textContent = symbol;
+    select.append(option);
+  });
+
+  if (!data.stocks.includes(selected)) {
+    selected = data.stocks[0] || "";
+  }
+
+  select.value = selected;
+
+  $("companyTitle").textContent =
+    selected || "Add a stock first";
+
+  $("notes").value = data.notes[selected] || "";
+  $("notes").disabled = !selected;
+
+  $("researchSections").replaceChildren();
+
+  if (!selected) return;
+
+  sections.forEach(name => {
+    const row = document.createElement("div");
+    row.className = "row";
+
+    const label = document.createElement("span");
+    label.textContent = name;
+
+    const status = document.createElement("small");
+    status.textContent = "Offline";
+
+    row.append(label, status);
+    $("researchSections").append(row);
+  });
+}
+
+$("stockSelect").onchange = event => {
+  selected = event.target.value;
+  renderResearch();
+};
+
+$("notes").oninput = () => {
+  if (!selected) return;
+  data.notes[selected] = $("notes").value;
+  save();
+};
+
+const lessons = [
+  {
+    title: "Market Capitalization",
+    body: "Share price multiplied by shares outstanding. It represents the market value of a company's equity."
+  },
+  {
+    title: "Free Cash Flow",
+    body: "Cash generated from operations minus capital expenditures. It helps measure how much cash a business generates after funding its assets."
+  },
+  {
+    title: "Share Dilution",
+    body: "When a company issues additional shares, existing shareholders own a smaller percentage of the company."
+  },
+  {
+    title: "Price-to-Earnings Ratio",
+    body: "The share price divided by earnings per share. Investors use it to evaluate how much the market pays for company earnings."
+  },
+  {
+    title: "Opportunity Cost",
+    body: "The value of the next best alternative you give up when making an investment decision."
+  }
+];
+
+function renderLesson() {
+  const index = data.lesson % lessons.length;
+  const lesson = lessons[index];
+
+  $("lessonNumber").textContent =
+    "LESSON " + String(index + 1).padStart(3, "0");
+
+  $("lessonTitle").textContent = lesson.title;
+  $("lessonBody").textContent = lesson.body;
+}
+
+function nextLesson() {
+  data.lesson = (data.lesson + 1) % lessons.length;
+  save();
+  renderLesson();
+}
+
+renderStocks();
+renderResearch();
+renderLesson();
+
+</script>
+
+</body>
+</html>
